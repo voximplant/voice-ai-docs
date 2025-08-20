@@ -1,0 +1,3 @@
+> :info: **Connection node notice**: When initializing and connecting the SDK to the Voximplant cloud, you need to specify the node to connect to. Your node is bound to your Voximplant account.  
+  
+To find which node your account belongs to, log in to your control panel and see the [Credentials for working with API, SDK, SIP](https://manage.voximplant.com/#credentials?utm_source=docs&utm_medium=node-notice&utm_campaign=gettingstarted) section on the main dashboard.

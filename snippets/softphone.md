@@ -1,0 +1,3 @@
+> :info: **Voximplant's web softphone**: You can use Voximplant's web softphone to make and receive calls as a user of your application. You can also use the softphone as an agent workspace for a [contact center](/docs/guides/contact-center/voice) as it allows agents to change statuses.
+  
+The softphone is available at [https://phone.voximplant.com](https://phone.voximplant.com). You need to have an [application](/docs/getting-started/basic-concepts/applications) and a [user](/docs/getting-started/basic-concepts/users) to log in to the softphone.
