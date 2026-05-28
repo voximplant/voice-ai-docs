@@ -19,9 +19,11 @@ Scenarios in Voximplant are JavaScript documents within a Voximplant application
 
 include ${create-a-scenario}
 
+> :warning: **Warning!**: DTX traffic during calls can cause excessive latency. Please set `disableDtxForAudio: true` in order to lower audio latency.
+
 ## Create routing rules
 
-Routing rules in a Voximplant applications define when and on what conditions to launch existing scenarios. When an incoming call arrives or you make call via your application, a routing rule decides which scenario to launch.
+Routing rules in a Voximplant applications define when and on what conditions to launch existing scenarios. When an incoming call arrives, or you make call via your application, a routing rule decides which scenario to launch.
 
 include ${create-a-routing-rule}
 

@@ -47,117 +47,14 @@ description:
 sdk: 
 ====
 highlight: 
-link: 
+link: ultravox.sip-incoming.js
 name: 
-lang: javascript
 ----
-require(Modules.Ultravox);
-  
-VoxEngine.addEventListener(AppEvents.CallAlerting, async ({ call }) => {
-  let webSocketAPIClient = undefined;
-  
-  call.answer();
-  const callBaseHandler = () => {
-    if (webSocketAPIClient) webSocketAPIClient.close();
-    VoxEngine.terminate();
-  };
-  call.addEventListener(CallEvents.Disconnected, callBaseHandler);
-  call.addEventListener(CallEvents.Failed, callBaseHandler);
-  
-  const onWebSocketClose = (event) => {
-    Logger.write('===ON_WEB_SOCKET_CLOSE==');
-    Logger.write(JSON.stringify(event));
-    VoxEngine.terminate();
-  };
-  
-  const ULTRAVOX_API_KEY = 'YOUR_ULTRAVOX_API_KEY';
-  const AUTHORIZATIONS = {
-    'X-API-Key': ULTRAVOX_API_KEY,
-  };
-  
-  const MODEL = 'fixie-ai/ultravox';
-  const VOICE_NAME = 'Mark';
-  const PATH_PARAMETERS = {};
-  
-  // Use this object when Ultravox.HTTPEndpoint.CREATE_AGENT_CALL  
-  const PATH_PARAMETERS_AGENT_CALL = {agent_id: "YOUR-AGENT-ID"};
-  
-  const QUERY_PARAMETERS = {};
-  const BODY_CREATE_CALL = {
-    systemPrompt: 'You are a helpful assistant',
-    model: MODEL,      
-    voice: VOICE_NAME, 
-  };
-  
-  // Use this object when Ultravox.HTTPEndpoint.CREATE_AGENT_CALL  
-  const BODY_CREATE_AGENT_CALL = {};
-  
-  const webSocketAPIClientParameters = {
-    // or Ultravox.HTTPEndpoint.CREATE_AGENT_CALL
-    endpoint: Ultravox.HTTPEndpoint.CREATE_CALL, // Change for agent call
-    authorizations: AUTHORIZATIONS,
-    pathParameters: PATH_PARAMETERS, // Change for agent call
-    queryParameters: QUERY_PARAMETERS,
-    body: BODY_CREATE_CALL, // Change for agent call
-    onWebSocketClose,
-  };
-  
-  try {
-    webSocketAPIClient = await Ultravox.createWebSocketAPIClient(webSocketAPIClientParameters);
-    VoxEngine.sendMediaBetween(call, webSocketAPIClient);
-  
-    webSocketAPIClient.addEventListener(Ultravox.WebSocketAPIEvents.Unknown, (event) => {
-      Logger.write('===Ultravox.WebSocketAPIEvents.Unknown===');
-      Logger.write(JSON.stringify(event));
-    });
-  
-    webSocketAPIClient.addEventListener(Ultravox.WebSocketAPIEvents.HTTPResponse, (event) => {
-      Logger.write('===Ultravox.WebSocketAPIEvents.HTTPResponse===');
-      Logger.write(JSON.stringify(event));
-    });
-  
-    webSocketAPIClient.addEventListener(Ultravox.WebSocketAPIEvents.State, (event) => {
-      Logger.write('===Ultravox.WebSocketAPIEvents.State===');
-      Logger.write(JSON.stringify(event));
-    });
-  
-    webSocketAPIClient.addEventListener(Ultravox.WebSocketAPIEvents.Transcript, (event) => {
-      Logger.write('===Ultravox.WebSocketAPIEvents.Transcript===');
-      Logger.write(JSON.stringify(event));
-    });
-  
-    webSocketAPIClient.addEventListener(Ultravox.WebSocketAPIEvents.ClientToolInvocation, (event) => {
-      Logger.write('===Ultravox.WebSocketAPIEvents.ClientToolInvocation===');
-      Logger.write(JSON.stringify(event));
-    });
-  
-    webSocketAPIClient.addEventListener(Ultravox.WebSocketAPIEvents.Debug, (event) => {
-      Logger.write('===Ultravox.WebSocketAPIEvents.Debug===');
-      Logger.write(JSON.stringify(event));
-    });
-  
-    webSocketAPIClient.addEventListener(Ultravox.WebSocketAPIEvents.PlaybackClearBuffer, (event) => {
-      Logger.write('===Ultravox.WebSocketAPIEvents.PlaybackClearBuffer===');
-      Logger.write(JSON.stringify(event));
-      if (webSocketAPIClient) webSocketAPIClient.clearMediaBuffer();
-    });
-  
-    const inputTextMessageContent = {
-      type: 'input_text_message',
-      text: 'HI!',
-    };
-    webSocketAPIClient.inputTextMessage(inputTextMessageContent);
-  } catch (error) {
-    Logger.write('===SOMETHING_WENT_WRONG===');
-    Logger.write(error);
-    VoxEngine.terminate();
-  }
-});
 ```
 
 ### Create routing rules
 
-Routing rules in a Voximplant applications define when and on what conditions to launch existing scenarios. When an incoming call arrives or you make call via your SIP PBX server, a routing rule decides which scenario to launch.
+Routing rules in a Voximplant applications define when and on what conditions to launch existing scenarios. When an incoming call arrives, or you make call via your SIP PBX server, a routing rule decides which scenario to launch.
 
 include ${create-a-routing-rule}
 
@@ -178,10 +75,10 @@ In this case you need to:
 
 In this case Voximplant can resemble a user in your cloud PBX. So, to complete the configuration you need to:
 
-1. Create a user in your cloud PBX accountу.
+1. Create a user in your cloud PBX account.
 2. Configure your PBX to forward calls that need to be handled by the voice bot to the user you have just created.
 3. Create a [SIP registration](https://manage.voximplant.com/settings/sip_registrations) with credentials of the created user and the domain name of the cloud PBX instance you use.
-4. Attach the SIP registration to the application in `SIP registations` section of application configuration. When doing so, select the routing rule for incoming calls created earlier.
+4. Attach the SIP registration to the application in `SIP registrations` section of application configuration. When doing so, select the routing rule for incoming calls created earlier.
 
 ## Making outgoing calls
 
@@ -190,7 +87,7 @@ Voximplant can initiate outgoing calls to your PBX and join them to the voice ag
 ### Configuring Voximplant account
 
 1. Create an application the same way as [described above](#create-a-voximplant-application).
-2. Create a call scenrio. Here is the sample scenario for starting outgoing calls. Please note that Ultravox and PBX connection information need to be provided in the script instead of placeholders.
+2. Create a call scenario. Here is the sample scenario for starting outgoing calls. Please note that Ultravox and PBX connection information need to be provided in the script instead of placeholders.
 
 ```vox.multicode
 env: voxengine
@@ -199,128 +96,20 @@ description:
 sdk: 
 ====
 highlight: 
-link: 
+link: ultravox.sip-outgoing.js
 name: 
-lang: javascript
 ----
-require(Modules.Ultravox);
-
-VoxEngine.addEventListener(AppEvents.Started, async () => {
-  let webSocketAPIClient = undefined;
-  // Obtain parameters passed to call
-  const customData = JSON.parse(VoxEngine.customData());
-  
-  const call = VoxEngine.callSIP(`sip:${customData["number"]}@YOUR_PBX_ADDRESS`,customData["callerid"]);
-  
-  const callBaseHandler = () => {
-    if (webSocketAPIClient) webSocketAPIClient.close();
-    VoxEngine.terminate();
-  };
-  call.addEventListener(CallEvents.Disconnected, callBaseHandler);
-  call.addEventListener(CallEvents.Failed, callBaseHandler);
-  
-  call.addEventListener(CallEvents.Connected, async () => {
-     const onWebSocketClose = (event) => {
-       Logger.write('===ON_WEB_SOCKET_CLOSE==');
-       Logger.write(JSON.stringify(event));
-       VoxEngine.terminate();
-     };
-       
-     const ULTRAVOX_API_KEY = 'YOUR_ULTRAVOX_API_KEY';
-     const AUTHORIZATIONS = {
-       'X-API-Key': ULTRAVOX_API_KEY,
-     };
-         
-     const MODEL = 'fixie-ai/ultravox';
-     const VOICE_NAME = 'Mark';
-     const PATH_PARAMETERS = {};
-     
-     // Use this object when Ultravox.HTTPEndpoint.CREATE_AGENT_CALL  
-     const PATH_PARAMETERS_AGENT_CALL = {agent_id: "YOUR-AGENT-ID"};
-
-     const QUERY_PARAMETERS = {};
-     const BODY_CREATE_CALL = {
-       systemPrompt: 'You are a helpful assistant',
-       model: MODEL,      
-       voice: VOICE_NAME, 
-     };
-     
-     // Use this object when Ultravox.HTTPEndpoint.CREATE_AGENT_CALL  
-     const BODY_CREATE_AGENT_CALL = {};
-     
-     const webSocketAPIClientParameters = {
-       // or Ultravox.HTTPEndpoint.CREATE_AGENT_CALL
-       endpoint: Ultravox.HTTPEndpoint.CREATE_CALL, // Change for agent call
-       authorizations: AUTHORIZATIONS,
-       pathParameters: PATH_PARAMETERS, // Change for agent call
-       queryParameters: QUERY_PARAMETERS,
-       body: BODY_CREATE_CALL, // Change for agent call
-       onWebSocketClose,
-     };
-       
-     try {
-       webSocketAPIClient = await Ultravox.createWebSocketAPIClient(webSocketAPIClientParameters);
-       VoxEngine.sendMediaBetween(call, webSocketAPIClient);
-
-       webSocketAPIClient.addEventListener(Ultravox.WebSocketAPIEvents.Unknown, (event) => {
-         Logger.write('===Ultravox.WebSocketAPIEvents.Unknown===');
-         Logger.write(JSON.stringify(event));
-       });
-     
-       webSocketAPIClient.addEventListener(Ultravox.WebSocketAPIEvents.HTTPResponse, (event) => {
-         Logger.write('===Ultravox.WebSocketAPIEvents.HTTPResponse===');
-         Logger.write(JSON.stringify(event));
-       });
-     
-       webSocketAPIClient.addEventListener(Ultravox.WebSocketAPIEvents.State, (event) => {
-         Logger.write('===Ultravox.WebSocketAPIEvents.State===');
-         Logger.write(JSON.stringify(event));
-       });
-     
-       webSocketAPIClient.addEventListener(Ultravox.WebSocketAPIEvents.Transcript, (event) => {
-         Logger.write('===Ultravox.WebSocketAPIEvents.Transcript===');
-         Logger.write(JSON.stringify(event));
-       });
-     
-       webSocketAPIClient.addEventListener(Ultravox.WebSocketAPIEvents.ClientToolInvocation, (event) => {
-         Logger.write('===Ultravox.WebSocketAPIEvents.ClientToolInvocation===');
-         Logger.write(JSON.stringify(event));
-       });
-     
-       webSocketAPIClient.addEventListener(Ultravox.WebSocketAPIEvents.Debug, (event) => {
-         Logger.write('===Ultravox.WebSocketAPIEvents.Debug===');
-         Logger.write(JSON.stringify(event));
-       });
-     
-       webSocketAPIClient.addEventListener(Ultravox.WebSocketAPIEvents.PlaybackClearBuffer, (event) => {
-         Logger.write('===Ultravox.WebSocketAPIEvents.PlaybackClearBuffer===');
-         Logger.write(JSON.stringify(event));
-         if (webSocketAPIClient) webSocketAPIClient.clearMediaBuffer();
-       });
-     
-       const inputTextMessageContent = {
-         type: 'input_text_message',
-         text: 'HI!',
-       };
-       webSocketAPIClient.inputTextMessage(inputTextMessageContent);
-     } catch (error) {
-       Logger.write('===SOMETHING_WENT_WRONG===');
-       Logger.write(error);
-       VoxEngine.terminate();
-     }
-  });
-});
 ```
 
 3. Create a routing rule and attach the scenario to it. The rule pattern can be arbitrary in this case because the pattern is only used when processing incoming calls.
 
 ### Configure your PBX
 
-You can either whitelist the Voximplant SIP IP addresses or create a user in your PBX and use its credentials to authenticate. In the first case you can use the [API endpoint](http://api.voximplant.com/getMediaResources?with_sbcs) to get Voximplant SIP IP addresses. In the latter case you need to pass authentication information to the [callSIP](/docs/references/voxengine/voxengine/callsip) function in the secnario.
+You can either whitelist the Voximplant SIP IP addresses or create a user in your PBX and use its credentials to authenticate. In the first case you can use the [API endpoint](https://api.voximplant.com/getMediaResources?with_sbcs) to get Voximplant SIP IP addresses. In the latter case you need to pass authentication information to the [callSIP](/docs/references/voxengine/voxengine/callsip) function in the scenario.
 
 The outgoing scenario accepts the `customData` parameter in the following format:
 
-```js
+```json
 {"callerid":"16503333333", "number":"16504444444"}
 ```
 

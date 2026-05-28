@@ -1,5 +1,5 @@
 <!-- vox.description: Integrating Google Gemini with Voximplant. -->
-<!-- vox.rank: 3 -->
+<!-- vox.rank: 4 -->
 
 # Google
 

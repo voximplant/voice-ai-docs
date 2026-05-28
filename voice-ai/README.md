@@ -1,10 +1,32 @@
-<!-- vox.description: The section describes what features Voximplant has and how to implement them. -->
+<!-- vox.description: Learn how to integrate world-leading AI models into your voice applications. -->
 <!-- vox.rank: 3 -->
 
 # Voice AI
 
-Voximplant offers seamless integration with leading third-party voice AI providers, including OpenAI's ChatGPT, Google Gemini, and others.
+## New documentation website
 
-This empowers Voximplant users to add advanced voice AI functionalities directly into their applications, enhancing communication systems with dynamic, intelligent interactions. Whether it is for real-time voice processing, conversational AI, or enhancing customer engagement, Voximplant provides easy connectivity with these powerful AI tools.
+> :info: **New Voice AI documentation website available!**: We are working on a new documentation website at **docs.voximplant.ai**, dedicated to the Voice AI functionality. While building the new website is currently in progress and may miss some information, the current documentation updates regularly and will be available here for some time.
 
-By enabling integration with such sophisticated voice AI technologies, Voximplant allows businesses to elevate their voice applications, IVRs, and call systems with smarter, more responsive features. This flexibility ensures that users can customize their communication solutions to meet specific needs, leveraging the strengths of various AI providers to deliver exceptional voice-driven experiences.
+You can explore the current Voice AI documentation via the left menu, or click the button below to go to the new Voice AI documentation website.
+
+<a href="https://docs.voximplant.ai" target="_blank" class="doc-button doc-button_primary doc-button_large">Go to the new documentation</a>
+
+## Voice AI features
+
+Voximplant is an **AI orchestration platform** that connects your application with powerful AI models.
+
+### Seamless AI integration
+
+Top-tier AI providers can be integrated into a Voximplant application. These models can communicate with customers, handle inquiries, and provide support. This can all be done within existing business logic.
+
+* **Leading AI partners**: Connect to **OpenAI (ChatGPT)**, **Google Gemini & Vertex AI**, **xAI**, **Ultravox**, **Deepgram** and more.
+* **Realistic voices**: Use industry-leading TTS from **ElevenLabs**, **Cartesia**, **Inworld**, and other providers of your choice.
+* **Global understanding**: Implement high-accuracy STT from **Deepgram**, **Google**, **Microsoft** and many more.
+
+### Flexible orchestration for developers
+
+Voximplant provides the technical control needed for professional-grade voice assistants:
+
+* **Bring your own LLM**: Connect custom-trained text models to the voice engine.
+* **Natural conversation flow**: Use advanced **voice activity detection (VAD)** and **turn detection**.
+* **Intelligent IVRs and contact centers**: Integrate these AI assistants into current support flows to reduce wait times and automate tasks.

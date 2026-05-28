@@ -1,5 +1,5 @@
 <!-- vox.description: Integrating OpenAI features with Voximplant. -->
-<!-- vox.rank: 2 -->
+<!-- vox.rank: 3 -->
 
 # OpenAI
 

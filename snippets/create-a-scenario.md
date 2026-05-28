@@ -1,4 +1,4 @@
-To create a scenario, open your existing or newly created application [application](/docs/getting-started/basic-concepts/applications), and select **Scenarios** on the left menu, and click on the plus icon to create a new scenario. Give it a name.
+To create a scenario, open your existing or newly created [application](/docs/getting-started/basic-concepts/applications), and select **Scenarios** on the left menu, and click on the plus icon to create a new scenario. Give it a name.
 
 ![Create a scenario](/assets/images/gettingstarted-basicconcepts-scenarios-create.png)
 
